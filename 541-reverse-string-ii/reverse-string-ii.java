@@ -8,7 +8,7 @@ class Solution {
         {
             int low=i;
             int high=Math.min(i+k-1, n-1);
-            while(low<=high)
+            while(low<high)
             {
             char temp=ch[low];
             ch[low]=ch[high];
