@@ -1,35 +1,40 @@
 class Solution {
-    public String reverseVowels(String s) {
-        int n=s.length();
-        char a[]=s.toCharArray();
+    public String reverseVowels(String s) 
+    {
+        char ch[]=s.toCharArray();
 
         int low=0;
-        int high=n-1;
+        int high=ch.length-1;
 
         while(low<high)
         {
-         while (low < high && "aeiou".indexOf(Character.toLowerCase(a[low])) == -1) 
-            {
-                low++;
-            }
+           while(low<high && !isVowel(ch[low]))
+           {
+              low++;
+           }
 
-         while (low < high && "aeiou".indexOf(Character.toLowerCase(a[high])) == -1) 
-            {
-                high--;
-            }
+            while(low<high && !isVowel(ch[high]))
+           {
+              high--;
+           }
 
-        char temp=a[low];
-        a[low]=a[high];
-        a[high]=temp;
+           char temp = ch[low];
+           ch[low] = ch[high];
+           ch[high] = temp;
 
-        low++;
-        high--;
-        }
+           low++;
+           high--;
 
-        return new String(a);
-    
+        } 
 
+        return new String(ch);
+    }
 
-        
+    static boolean isVowel(char ch)
+    {
+        return ch == 'a' || ch == 'e' || ch == 'i' ||
+           ch == 'o' || ch == 'u' ||
+           ch == 'A' || ch == 'E' || ch == 'I' ||
+           ch == 'O' || ch == 'U';
     }
 }
