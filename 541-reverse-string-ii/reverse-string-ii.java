@@ -2,26 +2,24 @@ class Solution {
     public String reverseStr(String s, int k) 
     {
         int n=s.length();
-        int k2=2*k;
+        char ch[]=s.toCharArray();
 
-        char[] a=s.toCharArray();
-
-        for(int i=0;i<n;i+=k2)
+        for(int i=0;i<n-1;i+=2*k)
         {
-          int low=i;
-          int high=Math.min(i+k-1,n-1);
-
-         while(low<high)
-          {
-            char temp=a[low];
-            a[low]=a[high];
-            a[high]=temp;
+            int low=i;
+            int high=Math.min(i+k-1, n-1);
+            while(low<=high)
+            {
+            char temp=ch[low];
+            ch[low]=ch[high];
+            ch[high]=temp;
 
             low++;
             high--;
-          }
+            }
         }
 
-        return new String(a);
+        return new String(ch);
+        
     }
 }
