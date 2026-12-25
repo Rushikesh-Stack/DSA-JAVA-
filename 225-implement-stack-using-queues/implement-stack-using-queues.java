@@ -1,60 +1,80 @@
-
 class MyStack {
 
     int arr[];
-    int front, rear;
+    int front;
+    int rear;
     int count;
     int capacity;
 
-    MyStack() {
-        capacity = 100;
-        arr = new int[capacity];
 
-        front = 0;
-        rear = -1;
-        count = 0;
+    public MyStack() 
+    {
+        capacity=100;
+        arr=new int[capacity];
+        front=0;
+        rear=-1;
+        count=0;
     }
 
-    // Queue: Enqueue
-    void enqueue(int x) {
-        rear = (rear + 1) % capacity;
-        arr[rear] = x;
+    void enqueue(int x)
+    {
+        if(count==capacity)
+        {
+            System.out.println("Queue Overflow");
+            return;
+        }
+
+        rear=(rear+1)% capacity;
+        arr[rear]=x;
         count++;
     }
 
-    // Queue: Dequeue
-    int dequeue() {
-        int val = arr[front];
-        front = (front + 1) % capacity;
+    int dequeue()
+    {
+        if(count==0)
+        {
+            System.out.println("Queue Empty");
+            return -1;
+        }
+
+        int val=arr[front];
+        front=(front+1) % capacity;
         count--;
         return val;
     }
-
-    // Stack: Push
-    public void push(int x) {
-
-        int oldSize = count;
-
+    
+    public void push(int x) 
+    {
+        int oldSize=count;
         enqueue(x);
 
-        for (int i = 0; i < oldSize; i++) {
-            int temp = dequeue();
+        for(int i=0;i<oldSize;i++)
+        {
+            int temp=dequeue();
             enqueue(temp);
-        }
+        }  
     }
-
-    // Stack: Pop
-    public int pop() {
+    
+    public int pop() 
+    {
         return dequeue();
     }
-
-    // Stack: Top
-    public int top() {
+    
+    public int top() 
+    {
         return arr[front];
     }
-
-    // Stack: Empty
+    
     public boolean empty() {
-        return count == 0;
+        return count==0;
     }
 }
+
+/**
+ * Your MyStack object will be instantiated and called as such:
+ * MyStack obj = new MyStack();
+ * obj.push(x);
+ * int param_2 = obj.pop();
+ * int param_3 = obj.top();
+ * boolean param_4 = obj.empty();
+ */
