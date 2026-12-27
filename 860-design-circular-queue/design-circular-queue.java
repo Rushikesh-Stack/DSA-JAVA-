@@ -1,94 +1,93 @@
-
 class MyCircularQueue {
 
-    class Node {
-        int data;
-        Node next;
-
-        Node(int data) {
-            this.data = data;
-            this.next = null;
-        }
-    }
-
-    Node front;
-    Node rear;
-    int count;
+    int arr[];
     int capacity;
+    int front=-1;
+    int rear=-1;
 
-    public MyCircularQueue(int k) {
-        capacity = k;
-        count = 0;
-        front = null;
-        rear = null;
+    public MyCircularQueue(int k) 
+    {
+        this.capacity=k;
+        arr=new int[k];
+
+        front=-1;
+        rear=-1;
     }
-
-    // Insert element
-    public boolean enQueue(int value) {
-
-        if (isFull()) {
+    
+    public boolean enQueue(int value) 
+    {
+        if(isFull())
+        {
             return false;
         }
 
-        Node newNode = new Node(value);
-
-        if (front == null) {
-            front = newNode;
-            rear = newNode;
-        } else {
-            rear.next = newNode;
-            rear = newNode;
+        if(front==-1)
+        {
+            front=0;
         }
 
-        count++;
+        rear=(rear+1)%capacity;
+        arr[rear]=value;
 
         return true;
+
     }
-
-    // Delete element
-    public boolean deQueue() {
-
-        if (isEmpty()) {
+    
+    public boolean deQueue() 
+    {
+        if(isEmpty())
+        {
             return false;
         }
-
-        front = front.next;
-        count--;
-
-        if (front == null) {
-            rear = null;
+        if(front==rear)
+        {
+            front=-1;
+            rear=-1;
+        }
+        else{
+            front=(front+1)%capacity;
         }
 
         return true;
     }
-
-    // Get front element
-    public int Front() {
-
-        if (isEmpty()) {
+    
+    public int Front() 
+    {
+        if(isEmpty())
+        {
+            return -1;
+        } 
+        return arr[front];
+    }
+    
+    public int Rear() 
+    {
+        if(isEmpty())
+        {
             return -1;
         }
 
-        return front.data;
+        return arr[rear];
     }
-
-    // Get rear element
-    public int Rear() {
-
-        if (isEmpty()) {
-            return -1;
-        }
-
-        return rear.data;
+    
+    public boolean isEmpty() 
+    {
+        return front==-1;
     }
-
-    // Check empty
-    public boolean isEmpty() {
-        return count == 0;
-    }
-
-    // Check full
-    public boolean isFull() {
-        return count == capacity;
+    
+    public boolean isFull() 
+    {
+        return (rear+1)%capacity==front;
     }
 }
+
+/**
+ * Your MyCircularQueue object will be instantiated and called as such:
+ * MyCircularQueue obj = new MyCircularQueue(k);
+ * boolean param_1 = obj.enQueue(value);
+ * boolean param_2 = obj.deQueue();
+ * int param_3 = obj.Front();
+ * int param_4 = obj.Rear();
+ * boolean param_5 = obj.isEmpty();
+ * boolean param_6 = obj.isFull();
+ */
