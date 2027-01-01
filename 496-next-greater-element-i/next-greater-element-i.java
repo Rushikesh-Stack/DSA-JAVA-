@@ -1,32 +1,32 @@
 class Solution {
-    public int[] nextGreaterElement(int[] num1, int[] num2) {
+    public int[] nextGreaterElement(int[] num1, int[] num2) 
+    {
+        int n1=num1.length;
+        int n2=num2.length;
 
-        int n1 = num1.length;
-        int n2 = num2.length;
+        Stack<Integer> st=new Stack<>();
+        HashMap<Integer, Integer> mp = new HashMap<>();
 
-        int ansofn2[] = new int[n2];
-        int res[] = new int[n1];
-
-        for (int i = 0; i < n2; i++) {
-            ansofn2[i] = -1;
+        for(int i=0;i<n2;i++)
+        {
+            while(!st.isEmpty() && num2[i]>st.peek())
+            {
+                int x=st.pop();
+                mp.put(x, num2[i]);
+            }
+            st.push(num2[i]);
         }
 
-        for (int i = 0; i < n2; i++) {
-            for (int j = i + 1; j < n2; j++) {
-                if (num2[j] > num2[i]) {
-                    ansofn2[i] = num2[j];
-                    break;
-                }
-            }
+        while(!st.isEmpty())
+        {
+            mp.put(st.pop(),-1);
         }
 
-        for (int i = 0; i < n1; i++) {
-            for (int j = 0; j < n2; j++) {
-                if (num1[i] == num2[j]) {
-                    res[i] = ansofn2[j];
-                    break;
-                }
-            }
+        int res[]=new int[n1];
+
+        for(int i=0;i<n1;i++)
+        {
+            res[i]=mp.get(num1[i]);
         }
 
         return res;
