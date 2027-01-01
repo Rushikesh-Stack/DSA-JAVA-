@@ -1,46 +1,41 @@
+import java.util.*;
+
 class Solution {
-    public int evalRPN(String[] token) 
-    {
-        int n=token.length;
-        Stack<Integer> st=new Stack<>();
+    public int evalRPN(String[] token) {
 
-        for(int i=0;i<n;i++)
-        {
-            if(token[i].equals("+") || token[i].equals("-") 
-               || token[i].equals("*") || token[i].equals("/") )
-               {
-                  int b=(st.pop());
-                  int a=(st.pop());
+        int n = token.length;
+        Stack<Integer> st = new Stack<>();
 
-                  int res=0;
+        for (int i = 0; i < n; i++) {
 
-                  if(token[i].equals("+"))
-                  {
-                     res=a+b;
-                  }
-                  else if(token[i].equals("-"))
-                  {
-                    res=a-b;
-                  }
-                  else if(token[i].equals("*"))
-                  {
-                    res=a*b;
-                  }
-                  else if(token[i].equals("/"))
-                  {
-                    res=a/b;
-                  }
+            if (token[i].equals("+") || token[i].equals("-")
+                || token[i].equals("*") || token[i].equals("/")) {
 
-                  st.push(res);
+                int b = st.pop();
+                int a = st.pop();
 
-               }
-               else
-               {
-                 st.push(Integer.parseInt(token[i]));
-               }
+                int res = 0;
+
+                if (token[i].equals("+")) {
+                    res = a + b;
+                }
+                else if (token[i].equals("-")) {
+                    res = a - b;
+                }
+                else if (token[i].equals("*")) {
+                    res = a * b;
+                }
+                else if (token[i].equals("/")) {
+                    res = a / b;
+                }
+
+                st.push(res);
+            }
+            else {
+                st.push(Integer.parseInt(token[i]));
+            }
         }
 
         return st.pop();
-        
     }
 }
